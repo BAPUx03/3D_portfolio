@@ -94,6 +94,12 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    filter: drop-shadow(0 0 20px hsla(185, 100%, 50%, 0.4));
+  }
+
+  /* Radial gradient for 3D scenes */
+  .bg-gradient-radial {
+    background: radial-gradient(circle at center, transparent 0%, hsl(var(--background)) 70%);
   }
 
   /* Glow effect */

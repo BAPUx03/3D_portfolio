@@ -11,6 +11,9 @@ interface Project {
   color: string;
   video?: string;
   gallery?: string[];
+  tags?: string[];
+  year?: string;
+  client?: string;
 }
 
 interface ProjectDetailModalProps {
@@ -222,7 +225,7 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
                 Tools Used
               </h3>
               <div className="flex flex-wrap gap-2">
-                {['Adobe Premiere', 'After Effects', 'Photoshop'].map((tool) => (
+                {(project.tags || ['Adobe Premiere', 'After Effects', 'Photoshop']).map((tool) => (
                   <span
                     key={tool}
                     className="px-3 py-1 text-xs glass-card rounded-full"
@@ -233,6 +236,29 @@ const ProjectDetailModal = ({ project, isOpen, onClose }: ProjectDetailModalProp
                 ))}
               </div>
             </motion.div>
+
+            {/* Client & Year */}
+            {(project.client || project.year) && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55 }}
+                className="mb-8 flex gap-6"
+              >
+                {project.client && (
+                  <div>
+                    <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-1">Client</h4>
+                    <p className="text-sm font-medium">{project.client}</p>
+                  </div>
+                )}
+                {project.year && (
+                  <div>
+                    <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-1">Year</h4>
+                    <p className="text-sm font-medium">{project.year}</p>
+                  </div>
+                )}
+              </motion.div>
+            )}
 
             {/* Spacer */}
             <div className="flex-1" />

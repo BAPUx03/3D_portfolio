@@ -1,8 +1,10 @@
 import { Suspense, useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Text, Float, PerspectiveCamera, Sphere, MeshDistortMaterial } from '@react-three/drei';
+import { Float, PerspectiveCamera, Sphere, MeshDistortMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
+import GyroscopeCamera from './GyroscopeCamera';
+import { useGyroscope } from '@/hooks/useGyroscope';
 
 // Animated particles that float around
 const FloatingParticles = () => {
@@ -155,7 +157,11 @@ const InfiniteGrid = () => {
   );
 };
 
-const HeroAperture3D = () => {
+interface HeroAperture3DProps {
+  gyroscope: ReturnType<typeof useGyroscope>;
+}
+
+const HeroAperture3D = ({ gyroscope }: HeroAperture3DProps) => {
   return (
     <div className="absolute inset-0">
       <Canvas
@@ -164,6 +170,14 @@ const HeroAperture3D = () => {
         style={{ background: 'transparent' }}
       >
         <PerspectiveCamera makeDefault position={[0, 0, 10]} fov={60} />
+        
+        {/* Gyroscope camera for mobile */}
+        <GyroscopeCamera
+          normalizedX={gyroscope.normalizedX}
+          normalizedY={gyroscope.normalizedY}
+          enabled={gyroscope.enabled}
+          intensity={0.4}
+        />
         
         <ambientLight intensity={0.15} />
         <pointLight position={[10, 10, 10]} intensity={0.8} color="#00e5ff" />
@@ -181,10 +195,12 @@ const HeroAperture3D = () => {
 
 // Main Hero component with 3D background
 const Hero3D = () => {
+  const gyroscope = useGyroscope();
+  
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       {/* 3D Background */}
-      <HeroAperture3D />
+      <HeroAperture3D gyroscope={gyroscope} />
 
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background pointer-events-none" />

@@ -1,11 +1,15 @@
 import { useState, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Float, PerspectiveCamera, Text, Environment } from '@react-three/drei';
+import { OrbitControls, Float, PerspectiveCamera } from '@react-three/drei';
 import { useRef, useMemo } from 'react';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
 import Starfield from './Starfield';
 import CreativeCore from './CreativeCore';
+import GyroscopeCamera from './GyroscopeCamera';
+import ProjectDetailModal from './ProjectDetailModal';
+import GyroscopeButton from './GyroscopeButton';
+import { useGyroscope } from '@/hooks/useGyroscope';
 import work1 from '@/assets/work-1.jpg';
 import work2 from '@/assets/work-2.jpg';
 import work3 from '@/assets/work-3.jpg';
@@ -192,22 +196,32 @@ const OrbRing = ({ position, color }: { position: THREE.Vector3; color: string }
 };
 
 interface WorkGallery3DProps {
-  onProjectSelect: (project: typeof projects[0] | null) => void;
+  onProjectSelect?: (project: typeof projects[0] | null) => void;
 }
 
 const WorkGallery3D = ({ onProjectSelect }: WorkGallery3DProps) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  // Gyroscope hook for mobile navigation
+  const gyroscope = useGyroscope();
 
   const handleProjectClick = (index: number) => {
     if (selectedIndex === index) {
-      setSelectedIndex(null);
-      onProjectSelect(null);
+      // Open detail modal on second click
+      setIsModalOpen(true);
     } else {
       setSelectedIndex(index);
-      onProjectSelect(projects[index]);
+      onProjectSelect?.(projects[index]);
     }
   };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
+  const selectedProject = selectedIndex !== null ? projects[selectedIndex] : null;
 
   return (
     <section id="work" className="relative min-h-screen bg-background py-20">
@@ -227,7 +241,7 @@ const WorkGallery3D = ({ onProjectSelect }: WorkGallery3DProps) => {
             Navigate the <span className="gradient-text">Creative Space</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Interact with orbiting project portals. Click to explore.
+            Interact with orbiting project portals. Click to explore, click again for details.
           </p>
         </motion.div>
       </div>
@@ -240,6 +254,14 @@ const WorkGallery3D = ({ onProjectSelect }: WorkGallery3DProps) => {
           style={{ background: 'transparent' }}
         >
           <PerspectiveCamera makeDefault position={[0, 4, 14]} fov={50} />
+          
+          {/* Gyroscope-based camera control for mobile */}
+          <GyroscopeCamera
+            normalizedX={gyroscope.normalizedX}
+            normalizedY={gyroscope.normalizedY}
+            enabled={gyroscope.enabled}
+            intensity={0.6}
+          />
           
           <ambientLight intensity={0.2} />
           <pointLight position={[10, 10, 10]} intensity={1} color="#00e5ff" />
@@ -273,18 +295,25 @@ const WorkGallery3D = ({ onProjectSelect }: WorkGallery3DProps) => {
             maxDistance={20}
             maxPolarAngle={Math.PI / 1.8}
             minPolarAngle={Math.PI / 4}
-            autoRotate
+            autoRotate={!gyroscope.enabled}
             autoRotateSpeed={0.2}
           />
         </Canvas>
 
-        {/* Project detail overlay */}
-        {selectedIndex !== null && (
+        {/* Gyroscope enable button (mobile only) */}
+        <GyroscopeButton
+          permission={gyroscope.permission}
+          enabled={gyroscope.enabled}
+          onRequestPermission={gyroscope.requestPermission}
+        />
+
+        {/* Project preview card */}
+        {selectedIndex !== null && !isModalOpen && (
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 50 }}
-            className="absolute right-8 top-1/2 -translate-y-1/2 w-80 glass-card rounded-2xl p-6 z-20"
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-72 md:w-80 glass-card rounded-2xl p-6 z-20"
           >
             <div
               className="w-3 h-3 rounded-full mb-4"
@@ -299,8 +328,11 @@ const WorkGallery3D = ({ onProjectSelect }: WorkGallery3DProps) => {
             <p className="text-muted-foreground text-sm mb-6">
               {projects[selectedIndex].description}
             </p>
-            <button className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium hover:bg-primary/30 transition-colors">
-              View Project
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium hover:bg-primary/30 transition-colors"
+            >
+              View Full Project
             </button>
           </motion.div>
         )}
@@ -320,6 +352,13 @@ const WorkGallery3D = ({ onProjectSelect }: WorkGallery3DProps) => {
           ))}
         </div>
       </div>
+
+      {/* Full-screen project detail modal */}
+      <ProjectDetailModal
+        project={selectedProject}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
     </section>
   );
 };

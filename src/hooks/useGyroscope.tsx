@@ -65,32 +65,55 @@ export const useGyroscope = (): UseGyroscopeReturn => {
 
   useEffect(() => {
     // Check for gyroscope support on mount
-    if (typeof DeviceOrientationEvent === 'undefined') {
+    if (typeof window === 'undefined' || typeof DeviceOrientationEvent === 'undefined') {
       setState((prev) => ({ ...prev, permission: 'unsupported' }));
       return;
     }
 
-    // For non-iOS, try to add listener directly
-    if (typeof (DeviceOrientationEvent as any).requestPermission !== 'function') {
-      window.addEventListener('deviceorientation', handleOrientation, true);
-      
-      // Test if we actually get events
-      const timeout = setTimeout(() => {
-        if (!state.enabled) {
-          setState((prev) => ({ ...prev, permission: 'unsupported' }));
-        }
-      }, 1000);
-
-      return () => {
-        clearTimeout(timeout);
-        window.removeEventListener('deviceorientation', handleOrientation, true);
-      };
+    // Check if it's a mobile device via touch capability
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    if (!isTouchDevice) {
+      setState((prev) => ({ ...prev, permission: 'unsupported' }));
+      return;
     }
 
+    // iOS 13+ requires explicit permission request - keep as 'prompt'
+    if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+      setState((prev) => ({ ...prev, permission: 'prompt' }));
+      return;
+    }
+
+    // For Android and other devices, try to add listener directly
+    const testHandler = (event: DeviceOrientationEvent) => {
+      // If we receive any orientation data, gyroscope is supported
+      if (event.alpha !== null || event.beta !== null || event.gamma !== null) {
+        setState((prev) => ({ ...prev, permission: 'granted', enabled: true }));
+        window.removeEventListener('deviceorientation', testHandler, true);
+        window.addEventListener('deviceorientation', handleOrientation, true);
+      }
+    };
+
+    window.addEventListener('deviceorientation', testHandler, true);
+    
+    // Timeout to check if we got events
+    const timeout = setTimeout(() => {
+      window.removeEventListener('deviceorientation', testHandler, true);
+      // Keep as 'prompt' so user can try enabling
+      setState((prev) => {
+        if (!prev.enabled) {
+          return { ...prev, permission: 'prompt' };
+        }
+        return prev;
+      });
+    }, 2000);
+
     return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('deviceorientation', testHandler, true);
       window.removeEventListener('deviceorientation', handleOrientation, true);
     };
-  }, [handleOrientation, state.enabled]);
+  }, [handleOrientation]);
 
   // Normalize values to -1 to 1 range for easier use
   const normalizedX = Math.max(-1, Math.min(1, state.gamma / 45)); // gamma ranges from -90 to 90

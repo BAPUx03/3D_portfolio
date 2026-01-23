@@ -1,73 +1,89 @@
-# Welcome to your Lovable project
+# PRUTHVIRAJ — NEXUS DIMENSIONS
 
-## Project info
+A spatial portfolio experience featuring immersive 3D navigation, orbiting project galleries, and gyroscope-based mobile interactions.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+![Portfolio Preview](src/assets/hero-bg.jpg)
 
-## How can I edit this code?
+## 🌐 Live Preview
 
-There are several ways of editing your application.
+**[View Live Demo →](https://id-preview--a60d10e9-28a9-496c-a6ce-551b73b3af1a.lovable.app)**
 
-**Use Lovable**
+## ✨ Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- **3D Spatial Navigation** — Explore projects as interactive orbs orbiting in 3D space
+- **Dimension Toggle** — Switch between immersive 3D mode and focused 2D mode
+- **Gyroscope Support** — Tilt your phone to navigate the 3D environment on mobile
+- **Project Showcase** — 12 curated projects across motion design, branding, UI/UX, and 3D
+- **Cinematic Animations** — Smooth transitions and particle effects powered by Framer Motion
+- **Responsive Design** — Optimized experience across desktop, tablet, and mobile
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🛠️ Tech Stack
 
-**Use your preferred IDE**
+- **React 18** — UI library
+- **TypeScript** — Type safety
+- **Vite** — Build tool & dev server
+- **Three.js / React Three Fiber** — 3D graphics engine
+- **Framer Motion** — Animations
+- **Tailwind CSS** — Styling
+- **shadcn/ui** — UI components
+- **Zustand** — State management
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🚀 Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Prerequisites
 
-Follow these steps:
+- Node.js 18+ 
+- npm or bun
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+### Installation
+
+```bash
+# Clone the repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+# Navigate to project directory
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Build for Production
 
-**Use GitHub Codespaces**
+```bash
+npm run build
+npm run preview
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 📁 Project Structure
 
-## What technologies are used for this project?
+```
+src/
+├── components/
+│   ├── 3d/              # Three.js components (Hero3D, WorkGallery3D, etc.)
+│   ├── ui/              # Reusable UI components
+│   └── ...              # Section components (About, Skills, Contact, etc.)
+├── hooks/               # Custom React hooks
+├── data/                # Project data and content
+├── assets/              # Images and static assets
+└── pages/               # Page components
+```
 
-This project is built with:
+## 📱 Mobile Features
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **Gyroscope Navigation** — Enable device orientation to control camera movement
+- **Touch Gestures** — Pinch to zoom, drag to orbit in 3D view
+- **Responsive Layouts** — Adaptive design for all screen sizes
 
-## How can I deploy this project?
+## 📄 License
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+This project is open source and available under the [MIT License](LICENSE).
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Designed & Developed by Pruthviraj**

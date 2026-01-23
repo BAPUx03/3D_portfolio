@@ -6,7 +6,7 @@ A spatial portfolio experience featuring immersive 3D navigation, orbiting proje
 
 ## 🌐 Live Preview
 
-**[View Live Demo →](https://id-preview--a60d10e9-28a9-496c-a6ce-551b73b3af1a.lovable.app)**
+**[View Live Demo →](https://3dportfolio-bapux03.netlify.app/)**
 
 ## ✨ Features
 

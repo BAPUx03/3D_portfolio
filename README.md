@@ -1,3 +1,9 @@
+<div align="center">
+
+![3D_portfolio](https://readme-typing-svg.demolab.com?font=Inter&size=26&pause=1200&color=7C3AED&center=true&vCenter=true&width=760&height=70&lines=3D_portfolio;Professional+web+project)
+
+</div>
+
 # PRUTHVIRAJ — NEXUS DIMENSIONS
 
 A spatial portfolio experience featuring immersive 3D navigation, orbiting project galleries, and gyroscope-based mobile interactions.

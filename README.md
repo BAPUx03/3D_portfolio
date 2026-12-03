@@ -1,6 +1,8 @@
 <div align="center">
 
-![3D_portfolio](https://readme-typing-svg.demolab.com?font=Inter&size=26&pause=1200&color=7C3AED&center=true&vCenter=true&width=760&height=70&lines=3D_portfolio;Professional+web+project)
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&text=3D_portfolio&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=Crafted%20with%20motion%20%26%20purpose&descAlignY=62&color=0:0F172A,50:312E81,100:7C3AED" width="100%" alt="3D_portfolio" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=20&pause=900&color=7C3AED&center=true&vCenter=true&width=760&height=45&lines=Modern+digital+experience;Responsive+design+%E2%80%A2+purposeful+motion;Built+by+Pruthvirajsinh+Makwana" alt="Animated project introduction" />
 
 </div>
 
@@ -93,3 +95,11 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 **Designed & Developed by Pruthviraj**
+
+---
+
+## 🎞️ Motion & design direction
+
+This project combines responsive product design with purposeful motion, clear visual hierarchy, and interaction details that make the experience feel alive without compromising usability.
+
+**Created by [Pruthvirajsinh Makwana](https://pruthvirajsinh.in)** · [Portfolio](https://pruthvirajsinh.in) · [GitHub](https://github.com/PruthvirajsinhMakwana)
